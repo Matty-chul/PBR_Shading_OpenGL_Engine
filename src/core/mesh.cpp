@@ -1,0 +1,108 @@
+#include <core/mesh.h>
+
+
+
+Vertex::Vertex(glm::vec3 inputPosition, glm::vec3 inputNormal, glm::vec3 inputColor, glm::vec2 inputTexCoords) {
+    position = inputPosition;
+    normal = inputNormal;
+    color = inputColor;
+    texCoords = inputTexCoords;
+}
+
+Mesh::Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices)
+{
+    this->vertices = vertices;
+    this->indices = indices;
+
+    glDrawOption = GL_TRIANGLES;
+    setupMesh();
+}
+
+
+
+Mesh::Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, std::vector<Texture> textures)
+{
+    this->vertices = vertices;
+    this->indices = indices;
+
+    glDrawOption = GL_TRIANGLES;
+    setupMesh();
+}
+
+void Mesh::setGlDrawOption(GLenum inputDrawOption) {
+    glDrawOption = inputDrawOption;
+}
+
+void Mesh::setupMesh()
+{
+    glGenVertexArrays(1, &VAO);
+    glGenBuffers(1, &VBO);
+    glGenBuffers(1, &EBO);
+
+    glBindVertexArray(VAO);
+    glBindBuffer(GL_ARRAY_BUFFER, VBO);
+
+    glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(Vertex), &vertices[0], GL_STATIC_DRAW);
+
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, indices.size() * sizeof(unsigned int), &indices[0], GL_STATIC_DRAW);
+
+    // vertex positions
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)0);
+    // vertex normals
+    glEnableVertexAttribArray(1);
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, normal));
+
+    // vertex colors
+    glEnableVertexAttribArray(2);
+    glVertexAttribPointer(2, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, color));
+
+    // vertex texture coords
+    glEnableVertexAttribArray(3);
+    glVertexAttribPointer(3, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, texCoords));
+
+    glBindVertexArray(0);
+}
+
+void Mesh::renderMesh(shaderProgram shaderP, sceneCamera renderCamera ,glm::mat4 meshModelTransform) {
+    shaderP.use();
+
+    if (meshTexture) {
+        glActiveTexture(GL_TEXTURE0);
+        glBindTexture(GL_TEXTURE_2D, meshTexture);
+        glUniform1i(glGetUniformLocation(shaderP.ID, "textureImage"), 0);
+    }
+
+    {//MODEL TRANSFORM
+        unsigned int transformLoc = glGetUniformLocation(shaderP.ID, "model");
+        glUniformMatrix4fv(transformLoc, 1, GL_FALSE, glm::value_ptr(meshModelTransform));
+    }
+
+
+    {//VIEW TRANSFORM
+        glm::mat4 view;
+        view = renderCamera.getViewTransform();
+        unsigned int viewLoc = glGetUniformLocation(shaderP.ID, "view");
+        glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(view));
+
+    }
+
+    {//PROJECTION TRANSFORM
+
+        glm::mat4 projection;
+        projection = renderCamera.getPrespectiveTransform();
+        unsigned int projectionLoc = glGetUniformLocation(shaderP.ID, "projection");
+        glUniformMatrix4fv(projectionLoc, 1, GL_FALSE, glm::value_ptr(projection));
+    }
+
+
+    glBindVertexArray(VAO);
+    glDrawElements(glDrawOption, sizeof(indices), GL_UNSIGNED_INT, 0);
+    glBindVertexArray(0);
+}
+
+void  Mesh::attach2D_Texture(std::string &textureLocation) {
+    meshTexture = texture::create2D_RGB_Texture(textureLocation);
+}
+

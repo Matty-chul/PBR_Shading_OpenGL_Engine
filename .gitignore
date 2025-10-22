@@ -1,0 +1,13 @@
+#Visual Studio 
+.vs/ 
+*.sln 
+*.user
+
+#Build
+build/
+
+#Assets
+assets/textures/
+
+#External Code & Libraries
+external/
