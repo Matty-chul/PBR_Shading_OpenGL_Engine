@@ -110,6 +110,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -142,6 +143,8 @@
     <ClCompile Include="src\core\shaders.cpp" />
     <ClCompile Include="src\core\texture.cpp" />
     <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\sandbox\sandbox.cpp" />
+    <ClCompile Include="src\world\world.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\core\application.h" />
@@ -149,6 +152,8 @@
     <ClInclude Include="include\core\mesh.h" />
     <ClInclude Include="include\core\shaders.h" />
     <ClInclude Include="include\core\texture.h" />
+    <ClInclude Include="include\sandbox\sandbox.h" />
+    <ClInclude Include="include\world\world.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

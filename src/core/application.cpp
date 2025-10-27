@@ -19,6 +19,8 @@ Application::Application () {
 }
 
 Application::Application (int ApplicationWidth, int ApplicationHeight) {
+	appWidth = ApplicationWidth;
+	appHeight = ApplicationHeight;
 	startApplication(ApplicationWidth, ApplicationHeight);
 }
 

@@ -71,11 +71,11 @@ void Mesh::renderMesh(shaderProgram shaderP, sceneCamera renderCamera ,glm::mat4
     if (meshTexture) {
         glActiveTexture(GL_TEXTURE0);
         glBindTexture(GL_TEXTURE_2D, meshTexture);
-        glUniform1i(glGetUniformLocation(shaderP.ID, "textureImage"), 0);
+        glUniform1i(glGetUniformLocation(shaderP.program, "textureImage"), 0);
     }
 
     {//MODEL TRANSFORM
-        unsigned int transformLoc = glGetUniformLocation(shaderP.ID, "model");
+        unsigned int transformLoc = glGetUniformLocation(shaderP.program, "model");
         glUniformMatrix4fv(transformLoc, 1, GL_FALSE, glm::value_ptr(meshModelTransform));
     }
 
@@ -83,7 +83,7 @@ void Mesh::renderMesh(shaderProgram shaderP, sceneCamera renderCamera ,glm::mat4
     {//VIEW TRANSFORM
         glm::mat4 view;
         view = renderCamera.getViewTransform();
-        unsigned int viewLoc = glGetUniformLocation(shaderP.ID, "view");
+        unsigned int viewLoc = glGetUniformLocation(shaderP.program, "view");
         glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(view));
 
     }
@@ -92,7 +92,7 @@ void Mesh::renderMesh(shaderProgram shaderP, sceneCamera renderCamera ,glm::mat4
 
         glm::mat4 projection;
         projection = renderCamera.getPrespectiveTransform();
-        unsigned int projectionLoc = glGetUniformLocation(shaderP.ID, "projection");
+        unsigned int projectionLoc = glGetUniformLocation(shaderP.program, "projection");
         glUniformMatrix4fv(projectionLoc, 1, GL_FALSE, glm::value_ptr(projection));
     }
 

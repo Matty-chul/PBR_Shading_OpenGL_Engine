@@ -1,4 +1,7 @@
 #include <core/shaders.h>
+#include<filesystem>
+
+namespace fs = std::filesystem;
 
 
 
@@ -20,140 +23,95 @@ std::string shaderProgram::readShaderFromFile(const std::string filename) {
 	catch (std::ifstream::failure e)
 	{
 		std::cerr << "ERROR::SHADER::COULD NOT READ FILE AT " << shaderPath << std::endl;
-		return NULL;
+		return "";
 	}
 
 }
 
-void shaderProgram::linkShaders(const std::string vertexShaderName, const std::string fragmentShaderName) {
-	int vertexShader, fragmentShader;
 
-	int success;
-	char infoLog[512];
+void shaderProgram::createShaders(const std::string vertexShaderName, const std::string fragmentShaderName, const std::string geometryShaderName) {
+	
+	std::map <int, int> shaderTypes = {
+		{0,GL_VERTEX_SHADER},
+		{1, GL_FRAGMENT_SHADER},
+		{2, GL_GEOMETRY_SHADER}
+	};
 
-	//vertex shader
-	vertexShader = glCreateShader(GL_VERTEX_SHADER);
-	std::string vertexShaderContent = readShaderFromFile(vertexShaderName);
+	std::map <int, std::string> shaderNames = {
+		{0, vertexShaderName},
+		{1, fragmentShaderName},
+		{2, geometryShaderName}
+	};
 
-	const char* glVertexShaderContent = vertexShaderContent.c_str(); // NEEDS OPTIMIZATION
-	glShaderSource(vertexShader, 1, &glVertexShaderContent, NULL);
-	glCompileShader(vertexShader);
+	int totalShaders = 2;
+	if (geometryShaderName != "")
+		totalShaders += 1;
 
-	glGetShaderiv(vertexShader, GL_COMPILE_STATUS, &success);
-	if (!success)
-	{
-		glGetShaderInfoLog(vertexShader, 512, NULL, infoLog);
-		std::cout << "ERROR::SHADER::VERTEX::COMPILATION_FAILED\n" << infoLog << std::endl;
-		return;
+	for (int choice = 0; choice < totalShaders; choice++) {
+		fs::path shaderFilePath = SHADER_PATH_ROOT + shaderNames[choice];
+		if (!fs::exists(shaderFilePath)) {
+			std::cerr << "Error reading " << shaderNames[choice] << " content. Switching to default shaders...\n";
+			shaderNames[0] = "Default.VS.glsl";
+			shaderNames[1] = "Default.FS.glsl";
+			totalShaders = 2;
+			break;
+		}
+		 
 	}
 
-	//fragment shader
-	fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
-	std::string fragmentShaderContent = readShaderFromFile(fragmentShaderName);
-	const char* glFragmentShaderContent = fragmentShaderContent.c_str();
-	glShaderSource(fragmentShader, 1, &glFragmentShaderContent, NULL);
-	glCompileShader(fragmentShader);
+	program = glCreateProgram();
+	
 
-	glGetShaderiv(fragmentShader, GL_COMPILE_STATUS, &success);
-	if (!success)
-	{
-		glGetShaderInfoLog(fragmentShader, 512, NULL, infoLog);
-		std::cout << "ERROR::SHADER::FRAGMENT::COMPILATION_FAILED\n" << infoLog << std::endl;
-		return;
+	for (int choice = 0; choice < totalShaders; choice++) {
+		
+		int shader = glCreateShader(shaderTypes[choice]);
+
+		std::string shaderContent = readShaderFromFile(shaderNames[choice]);
+		const char* convertedShaderContent = shaderContent.c_str();
+
+		glShaderSource(shader, 1, &convertedShaderContent, NULL);
+		glCompileShader(shader);
+
+		bool isShaderOk = shaderUtils::checkShaderCompileStatus(shader);
+		if (!isShaderOk) return;
+		
+
+		glAttachShader(program, shader);
+		glDeleteShader(shader);
 	}
 
-	ID = glCreateProgram();
-	glAttachShader(ID, vertexShader);
-	glAttachShader(ID, fragmentShader);
-	glLinkProgram(ID);
-	// print linking errors if any
-	glGetProgramiv(ID, GL_LINK_STATUS, &success);
-	if (!success)
-	{
-		glGetProgramInfoLog(ID, 512, NULL, infoLog);
-		std::cout << "ERROR::SHADER::PROGRAM::LINKING_FAILED\n" << infoLog << std::endl;
-		return;
-	}
-	glDeleteShader(vertexShader);
-	glDeleteShader(fragmentShader);
-
-}
-
-void shaderProgram::linkShaders(const std::string vertexShaderName, const std::string fragmentShaderName, const std::string geometryShaderName) {
-	int vertexShader, fragmentShader, geometryShader;
-
-	int success;
-	char infoLog[512];
-
-	//vertex shader
-	vertexShader = glCreateShader(GL_VERTEX_SHADER);
-	std::string vertexShaderContent = readShaderFromFile(vertexShaderName);
-
-	const char* glVertexShaderContent = vertexShaderContent.c_str(); // NEEDS OPTIMIZATION
-	glShaderSource(vertexShader, 1, &glVertexShaderContent, NULL);
-	glCompileShader(vertexShader);
-
-	glGetShaderiv(vertexShader, GL_COMPILE_STATUS, &success);
-	if (!success)
-	{
-		glGetShaderInfoLog(vertexShader, 512, NULL, infoLog);
-		std::cout << "ERROR::SHADER::VERTEX::COMPILATION_FAILED\n" << infoLog << std::endl;
-		return;
-	}
-
-	//fragment shader
-	fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
-	std::string fragmentShaderContent = readShaderFromFile(fragmentShaderName);
-	const char* glFragmentShaderContent = fragmentShaderContent.c_str();
-	glShaderSource(fragmentShader, 1, &glFragmentShaderContent, NULL);
-	glCompileShader(fragmentShader);
-
-	glGetShaderiv(fragmentShader, GL_COMPILE_STATUS, &success);
-	if (!success)
-	{
-		glGetShaderInfoLog(fragmentShader, 512, NULL, infoLog);
-		std::cout << "ERROR::SHADER::FRAGMENT::COMPILATION_FAILED\n" << infoLog << std::endl;
-		return;
-	}
-
-
-	//geometry shader
-
-	geometryShader = glCreateShader(GL_GEOMETRY_SHADER);
-	std::string geometryShaderContent = readShaderFromFile(geometryShaderName);
-	const char* glGeometryShaderContent = geometryShaderContent.c_str();
-	glShaderSource(geometryShader, 1, &glGeometryShaderContent, NULL);
-	glCompileShader(geometryShader);
-
-	glGetShaderiv(geometryShader, GL_COMPILE_STATUS, &success);
-	if (!success)
-	{
-		glGetShaderInfoLog(geometryShader, 512, NULL, infoLog);
-		std::cout << "ERROR::SHADER::FRAGMENT::COMPILATION_FAILED\n" << infoLog << std::endl;
-		return;
-	}
-
-
-
-	ID = glCreateProgram();
-	glAttachShader(ID, vertexShader);
-	glAttachShader(ID, fragmentShader);
-	glAttachShader(ID, geometryShader);
-	glLinkProgram(ID);
-	// print linking errors if any
-	glGetProgramiv(ID, GL_LINK_STATUS, &success);
-	if (!success)
-	{
-		glGetProgramInfoLog(ID, 512, NULL, infoLog);
-		std::cout << "ERROR::SHADER::PROGRAM::LINKING_FAILED\n" << infoLog << std::endl;
-		return;
-	}
-	glDeleteShader(vertexShader);
-	glDeleteShader(fragmentShader);
-	glDeleteShader(geometryShader);
+	glLinkProgram(program);
+	shaderUtils::checkProgramLinkStatus(program);
+	
 
 }
 
 void shaderProgram::use() {
-	glUseProgram(this->ID);
+	glUseProgram(this->program);
+}
+
+bool shaderUtils::checkShaderCompileStatus(int shader) {
+	int success;
+	char infoLog[512];
+	glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
+	if (!success)
+	{
+		glGetShaderInfoLog(shader, 512, NULL, infoLog);
+		std::cout << "ERROR::SHADER::FRAGMENT::COMPILATION_FAILED\n" << infoLog << std::endl;
+		return false;
+	}
+	return true;
+}
+
+bool shaderUtils::checkProgramLinkStatus(int program) {
+	int success;
+	char infoLog[512];
+	glGetProgramiv(program, GL_LINK_STATUS, &success);
+	if (!success)
+	{
+		glGetProgramInfoLog(program, 512, NULL, infoLog);
+		std::cout << "ERROR::SHADER::PROGRAM::LINKING_FAILED\n" << infoLog << std::endl;
+		return false;
+	}
+	return true;
 }

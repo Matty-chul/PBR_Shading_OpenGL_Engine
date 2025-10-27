@@ -6,6 +6,7 @@
 #include <glad/glad.h> // include glad to get all the required OpenGL headers
 
 #include <string>
+#include <map>
 #include <fstream>
 #include <sstream>
 #include <iostream>
@@ -24,20 +25,25 @@ public:
 
     std::string name;
     // the program ID
-    unsigned int ID;
+    unsigned int program;
 
     shaderProgram(std::string objName, unsigned int objID) {
         name = objName;
-        ID = objID;
+        program = objID;
     }
     
     void use();
 
-    void linkShaders(const std::string vertexShaderName, const std::string fragmentShaderName);
-    void linkShaders(const std::string vertexShaderName, const std::string fragmentShaderName, const std::string geometryShaderName);
+    void createShaders(const std::string vertexShaderName, const std::string fragmentShaderName, const std::string geometryShaderName = "");
 
     std::string readShaderFromFile(const std::string filename);
 };
+
+namespace shaderUtils {
+
+    bool checkShaderCompileStatus(int shader);
+    bool checkProgramLinkStatus(int programID);
+}
 
 
 
