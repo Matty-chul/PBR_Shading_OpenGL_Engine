@@ -9,6 +9,17 @@ Vertex::Vertex(glm::vec3 inputPosition, glm::vec3 inputNormal, glm::vec3 inputCo
     texCoords = inputTexCoords;
 }
 
+
+Mesh::Mesh() {
+    this->vertices = {};
+    this->indices = {};
+
+    glDrawOption = GL_TRIANGLES;
+    meshTexture = 0;
+    VAO, VBO, EBO = 0;
+
+}
+
 Mesh::Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices)
 {
     this->vertices = vertices;

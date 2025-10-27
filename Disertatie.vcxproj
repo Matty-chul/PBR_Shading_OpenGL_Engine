@@ -144,6 +144,7 @@
     <ClCompile Include="src\core\texture.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\sandbox\sandbox.cpp" />
+    <ClCompile Include="src\world\primitives.cpp" />
     <ClCompile Include="src\world\world.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -153,6 +154,7 @@
     <ClInclude Include="include\core\shaders.h" />
     <ClInclude Include="include\core\texture.h" />
     <ClInclude Include="include\sandbox\sandbox.h" />
+    <ClInclude Include="include\world\primitives.h" />
     <ClInclude Include="include\world\world.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

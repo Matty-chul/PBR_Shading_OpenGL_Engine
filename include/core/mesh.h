@@ -35,6 +35,7 @@ public:
     unsigned int meshTexture;
     GLenum glDrawOption;
 
+    Mesh();
     Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices);
     Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, std::vector<Texture> textures);
 
@@ -42,12 +43,13 @@ public:
 
     void renderMesh(shaderProgram shaderP, sceneCamera renderCamera, glm::mat4 meshModelTransform);
     void setGlDrawOption(GLenum inputdrawOption);
+    void setupMesh();
     //void Draw(shaderProgram& shader);
 private:
     //  render data
     unsigned int VAO, VBO, EBO;
 
-    void setupMesh();
+    
 
     
 };
