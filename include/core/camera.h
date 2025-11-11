@@ -17,12 +17,13 @@ public:
 
 	glm::mat4 cameraPerspective;
 
-	float MouseSensitivity = 0.1f;
+	float MouseSensitivity = 0.05f;
 	
 
 	float yaw;
 	float pitch;
 
+	bool enabled = false;
 
 	sceneCamera();
 

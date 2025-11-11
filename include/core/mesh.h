@@ -42,6 +42,7 @@ public:
     void attach2D_Texture(std::string &textureLocation);
 
     void renderMesh(shaderProgram shaderP, sceneCamera renderCamera, glm::mat4 meshModelTransform);
+    void renderMesh(shaderProgram shaderP, sceneCamera renderCamera, glm::mat4 meshModelTransform, glm::vec3 objectColor);
     void setGlDrawOption(GLenum inputdrawOption);
     void setupMesh();
     //void Draw(shaderProgram& shader);

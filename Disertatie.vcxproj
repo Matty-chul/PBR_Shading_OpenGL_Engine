@@ -139,6 +139,7 @@
     <ClCompile Include="external\glad.c" />
     <ClCompile Include="src\core\application.cpp" />
     <ClCompile Include="src\core\camera.cpp" />
+    <ClCompile Include="src\core\inputManager.cpp" />
     <ClCompile Include="src\core\mesh.cpp" />
     <ClCompile Include="src\core\shaders.cpp" />
     <ClCompile Include="src\core\texture.cpp" />
@@ -150,6 +151,7 @@
   <ItemGroup>
     <ClInclude Include="include\core\application.h" />
     <ClInclude Include="include\core\camera.h" />
+    <ClInclude Include="include\core\inputManager.h" />
     <ClInclude Include="include\core\mesh.h" />
     <ClInclude Include="include\core\shaders.h" />
     <ClInclude Include="include\core\texture.h" />

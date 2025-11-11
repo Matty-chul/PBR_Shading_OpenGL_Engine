@@ -1,3 +1,4 @@
+
 #include <world/primitives.h>
 
 
@@ -5,10 +6,33 @@ namespace primitives {
 
 	primitive::primitive() {
 		modelTransform = glm::mat4(1);
+		color = glm::vec3(1.0f,1.0f,0.0f);
+		position = glm::vec3(0.0f);
 	}
 
 	void primitive::drawPrimitive() {
 		return;
+	}
+
+	void primitive::translate(const glm::vec3& translationValues, primitive* objectReference) {
+		if (objectReference == nullptr)
+			objectReference = this;
+		this->modelTransform = glm::translate(objectReference->modelTransform, translationValues);
+	}
+
+	void primitive::rotate(const float &angle, const glm::vec3 &rotationAxis, primitive* objectReference) {
+		if (objectReference == nullptr)
+			objectReference = this;
+		this->modelTransform = glm::rotate(objectReference->modelTransform, angle, rotationAxis);
+	}
+
+	void primitive::scale(glm::vec3 scaleValues, primitive* objectReference) {
+		if (objectReference == nullptr)
+			objectReference = this;
+		this->modelTransform = glm::scale(objectReference->modelTransform, scaleValues);
+	}
+	glm::mat4* primitive::getTransform() {
+		return &modelTransform;
 	}
 
 	cube::cube() {

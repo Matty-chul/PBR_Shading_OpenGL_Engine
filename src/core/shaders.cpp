@@ -1,9 +1,17 @@
 #include <core/shaders.h>
-#include<filesystem>
+#include <filesystem>
 
 namespace fs = std::filesystem;
 
+shaderProgram::shaderProgram() {
+	name = "";
+	program = 0;
+}
 
+shaderProgram::shaderProgram(std::string objName) {
+	name = objName;
+	program = 0;
+}
 
 std::string shaderProgram::readShaderFromFile(const std::string filename) {
 	std::string shaderContent;

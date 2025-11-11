@@ -3,99 +3,8 @@
 
 
 void world::initializeWorld() {
+    //Application App;
     Application App(1600, 900);
-
-
-    {
-
-        std::vector<Vertex> vertices{
-            Vertex(glm::vec3(0.5f,0.5f,0.0f),glm::vec3(0.0f),glm::vec3(1.0f,0.0f,0.0f),glm::vec2(0.0f)),
-            Vertex(glm::vec3(1.0f,0.5f,0.0f),glm::vec3(0.0f),glm::vec3(1.0f,1.0f,0.0f),glm::vec2(0.0f)),
-            Vertex(glm::vec3(0.5f,1.0f,0.0f),glm::vec3(0.0f),glm::vec3(1.0f,1.0f,1.0f),glm::vec2(0.0f)),
-            Vertex(glm::vec3(1.0f,1.0f,0.0f),glm::vec3(0.0f),glm::vec3(0.0f,0.0f,1.0f),glm::vec2(0.0f))
-        };
-        std::vector<unsigned int>indices{
-            0,1,2,
-            2,3,1
-        };
-
-
-    }
-    {
-        std::vector<Vertex> vertices = {
-
-       Vertex(glm::vec3(-0.5f, -0.5f,  0.5f), glm::vec3(0.0f, 0.0f, 1.0f), glm::vec3(1.0f, 0.0f, 0.0f), glm::vec2(0.0f, 0.0f)),
-       Vertex(glm::vec3(0.5f, -0.5f,  0.5f), glm::vec3(0.0f, 0.0f, 1.0f), glm::vec3(0.0f, 1.0f, 0.0f), glm::vec2(1.0f, 0.0f)),
-       Vertex(glm::vec3(0.5f,  0.5f,  0.5f), glm::vec3(0.0f, 0.0f, 1.0f), glm::vec3(0.0f, 0.0f, 1.0f), glm::vec2(1.0f, -1.0f)),
-       Vertex(glm::vec3(-0.5f,  0.5f,  0.5f), glm::vec3(0.0f, 0.0f, 1.0f), glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(0.0f, -1.0f)),
-
-       Vertex(glm::vec3(-0.5f, -0.5f, -0.5f), glm::vec3(0.0f, 0.0f, -1.0f), glm::vec3(1.0f, 0.0f, 1.0f), glm::vec2(1.0f, 0.0f)),
-       Vertex(glm::vec3(0.5f, -0.5f, -0.5f), glm::vec3(0.0f, 0.0f, -1.0f), glm::vec3(0.0f, 1.0f, 1.0f), glm::vec2(0.0f, 0.0f)),
-       Vertex(glm::vec3(0.5f,  0.5f, -0.5f), glm::vec3(0.0f, 0.0f, -1.0f), glm::vec3(0.2f, 0.2f, 0.2f), glm::vec2(0.0f, -1.0f)),
-       Vertex(glm::vec3(-0.5f,  0.5f, -0.5f), glm::vec3(0.0f, 0.0f, -1.0f), glm::vec3(0.8f, 0.8f, 0.8f), glm::vec2(1.0f, -1.0f))
-        };
-
-        std::vector<unsigned int> indices = {
-
-            0, 1, 2,
-            2, 3, 0,
-
-
-            4, 6, 5,
-            6, 4, 7,
-
-
-            4, 0, 3,
-            3, 7, 4,
-
-
-            1, 5, 6,
-            6, 2, 1,
-
-
-            3, 2, 6,
-            6, 7, 3,
-
-
-            4, 5, 1,
-            1, 0, 4
-        };
-
-
-    }
-    {
-
-
-    }
-
-    std::vector<Vertex> vd{
-    Vertex(glm::vec3(-0.5f,1.5f,0.5f),glm::vec3(0), glm::vec3(1.0f,0.0f,0.0f),glm::vec2(0.0f,-1.0f)),
-    Vertex(glm::vec3(-0.5f,-1.5f,0.5f),glm::vec3(0), glm::vec3(1.0f,0.0f,0.0f),glm::vec2(0.0f,0.0f)),
-    Vertex(glm::vec3(0.5f,1.5f,0.5f),glm::vec3(0), glm::vec3(1.0f,0.0f,0.0f),glm::vec2(1.0f,-1.0f)),
-    Vertex(glm::vec3(0.5f,-1.5f,0.5f),glm::vec3(0), glm::vec3(1.0f,0.0f,0.0f),glm::vec2(1.0f,0.0f)),
-
-    Vertex(glm::vec3(-0.5f,1.5f,-0.5f),glm::vec3(0), glm::vec3(1.0f,1.0f,0.0f),glm::vec2(0.0f,-1.0f)),
-    Vertex(glm::vec3(-0.5f,-1.5f,-0.5f),glm::vec3(0),glm::vec3(1.0f,1.0f,0.0f),glm::vec2(0.0f,0.0f)),
-    Vertex(glm::vec3(0.5f,1.5f,-0.5f),glm::vec3(0), glm::vec3(1.0f,1.0f,0.0f),glm::vec2(1.0f,-1.0f)),
-    Vertex(glm::vec3(0.5f,-1.5f,-0.5f),glm::vec3(0), glm::vec3(1.0f,1.0f,0.0f),glm::vec2(0.0f,-1.0f)),
-    };
-
-    std::vector<unsigned int> vi{
-        0,1,3,
-        2,0,3,
-        4,5,7,
-        6,4,7,
-        4,0,2,
-        6,4,2,
-        5,1,3,
-        7,5,3,
-        4,5,1,
-        0,4,1,
-        2,3,7,
-        6,2,7
-
-    };
-
 
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_BLEND);
@@ -106,9 +15,9 @@ void world::initializeWorld() {
 
 
 
-    shaderProgram MainProgram("Main", 1);
-    shaderProgram OutlineProgram("Geometry", 2);
-    shaderProgram TextureProgram("Texture", 3);
+    shaderProgram MainProgram("Main");
+    shaderProgram OutlineProgram("Geometry");
+    shaderProgram TextureProgram("Texture");
 
     MainProgram.createShaders("BasicShader.VS.glsl", "BasicShader.FS.glsl");
     OutlineProgram.createShaders("GeometryDemonstration.VS.glsl", "GeometryDemonstration.FS.glsl", "GeometryDemonstration.GS.glsl");
@@ -116,9 +25,12 @@ void world::initializeWorld() {
 
     //TestMesh.setGlDrawOption(GL_LINE_STRIP);
 
-    primitives::cube cube1;
     primitives::plane plane1;
-    primitives::pyramid pyramid1;
+    primitives::pyramid pyramid1, pyramid2;
+
+    pyramid2.color = ORANGE;
+
+    App.inputManager.assignReferenceObject(&pyramid1);
 
     while (!glfwWindowShouldClose(App.appWindow))
     {
@@ -127,27 +39,18 @@ void world::initializeWorld() {
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
 
-        {
-            glm::mat4 model = glm::mat4(1);
-            model = glm::scale(model, (float)abs(sin(glfwGetTime())) * glm::vec3(1.0f, 1.0f, 1.0f));
-            pyramid1.mesh.renderMesh(MainProgram, App.appCamera, model);
+        pyramid1.translate(pyramid1.position);
+        pyramid1.rotate((float)glfwGetTime() * glm::radians(60.0f),glm::vec3(0.0f,1.0f,0.0f));
 
-        }
+        pyramid2.translate(pyramid2.position);
+        pyramid2.translate(glm::vec3(0.0f, 0.0f, 3.0f), &pyramid1);
+        pyramid2.scale(glm::vec3(0.4f));
 
-        {
-            glm::mat4 model = glm::mat4(1);
-            //model = glm::translate(model, glm::vec3(3.0f, 0.0f, 0.0f));
-            //model = glm::rotate(model, (float)glfwGetTime() * glm::radians(45.0f), glm::vec3(0.0f, 1.0f, 0.0f));
-            model = glm::scale(model, glm::vec3(1.2f));
-            pyramid1.mesh.renderMesh(OutlineProgram, App.appCamera, model);
-        }
+        pyramid1.mesh.renderMesh(MainProgram, App.appCamera, pyramid1.modelTransform, pyramid1.color);
+        pyramid2.mesh.renderMesh(MainProgram, App.appCamera, pyramid2.modelTransform, pyramid2.color);
 
-        {
-            glm::mat4 model = glm::mat4(1);
-            model = glm::translate(model, glm::vec3(3.0f, 0.0f, 0.0f));
-            model = glm::rotate(model, (float)glfwGetTime() * glm::radians(45.0f), glm::vec3(0.0f, 1.0f, 0.0f));
-            cube1.mesh.renderMesh(MainProgram, App.appCamera, model);
-        }
+        pyramid1.modelTransform = glm::mat4(1);
+        pyramid2.modelTransform = glm::mat4(1);
 
 
         {

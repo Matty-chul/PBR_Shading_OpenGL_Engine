@@ -9,6 +9,7 @@ sceneCamera::sceneCamera() {
 
 void sceneCamera::processKeyboardInput(GLFWwindow* window) {
     const float cameraSpeed = 0.05f; // adjust accordingly
+
     if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
         cameraPos += cameraSpeed * cameraFront;
     if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
@@ -21,6 +22,7 @@ void sceneCamera::processKeyboardInput(GLFWwindow* window) {
         cameraPos += cameraSpeed * cameraUp;
     if (glfwGetKey(window, GLFW_KEY_E) == GLFW_PRESS)
         cameraPos -= cameraSpeed * cameraUp;
+
 }
 
 void sceneCamera::processMouseInput(float xoffset, float yoffset, GLboolean constrainPitch) {

@@ -27,11 +27,8 @@ public:
     // the program ID
     unsigned int program;
 
-    shaderProgram(std::string objName, unsigned int objID) {
-        name = objName;
-        program = objID;
-    }
-    
+    shaderProgram();
+    shaderProgram(std::string objName);
     void use();
 
     void createShaders(const std::string vertexShaderName, const std::string fragmentShaderName, const std::string geometryShaderName = "");

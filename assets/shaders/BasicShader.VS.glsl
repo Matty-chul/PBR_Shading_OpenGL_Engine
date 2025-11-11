@@ -10,9 +10,11 @@ uniform mat4 model;
 uniform mat4 projection;
 uniform mat4 view;
 
+uniform vec3 objectColor;
+
 void main()
 {
     gl_Position = projection * view * model*vec4(aPos, 1.0); 
-    vertexColor = vec4(aColor, 1.0f);//vertexColor = vec4(0.2 + aPos.x, 0.1 + aPos.y, 0.2 + aPos.z, 1.0); 
+    vertexColor = vec4(objectColor, 1.0f);//vertexColor = vec4(0.2 + aPos.x, 0.1 + aPos.y, 0.2 + aPos.z, 1.0); 
 
 }

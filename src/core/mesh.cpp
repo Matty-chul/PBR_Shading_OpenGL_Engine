@@ -76,7 +76,7 @@ void Mesh::setupMesh()
     glBindVertexArray(0);
 }
 
-void Mesh::renderMesh(shaderProgram shaderP, sceneCamera renderCamera ,glm::mat4 meshModelTransform) {
+void Mesh::renderMesh(shaderProgram shaderP, sceneCamera renderCamera, glm::mat4 meshModelTransform) {
     shaderP.use();
 
     if (meshTexture) {
@@ -105,6 +105,47 @@ void Mesh::renderMesh(shaderProgram shaderP, sceneCamera renderCamera ,glm::mat4
         projection = renderCamera.getPrespectiveTransform();
         unsigned int projectionLoc = glGetUniformLocation(shaderP.program, "projection");
         glUniformMatrix4fv(projectionLoc, 1, GL_FALSE, glm::value_ptr(projection));
+    }
+
+    glBindVertexArray(VAO);
+    glDrawElements(glDrawOption, sizeof(indices), GL_UNSIGNED_INT, 0);
+    glBindVertexArray(0);
+}
+
+void Mesh::renderMesh(shaderProgram shaderP, sceneCamera renderCamera ,glm::mat4 meshModelTransform, glm::vec3 objectColor) {
+    shaderP.use();
+
+    if (meshTexture) {
+        glActiveTexture(GL_TEXTURE0);
+        glBindTexture(GL_TEXTURE_2D, meshTexture);
+        glUniform1i(glGetUniformLocation(shaderP.program, "textureImage"), 0);
+    }
+
+    {//MODEL TRANSFORM
+        unsigned int transformLoc = glGetUniformLocation(shaderP.program, "model");
+        glUniformMatrix4fv(transformLoc, 1, GL_FALSE, glm::value_ptr(meshModelTransform));
+    }
+
+
+    {//VIEW TRANSFORM
+        glm::mat4 view;
+        view = renderCamera.getViewTransform();
+        unsigned int viewLoc = glGetUniformLocation(shaderP.program, "view");
+        glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(view));
+
+    }
+
+    {//PROJECTION TRANSFORM
+
+        glm::mat4 projection;
+        projection = renderCamera.getPrespectiveTransform();
+        unsigned int projectionLoc = glGetUniformLocation(shaderP.program, "projection");
+        glUniformMatrix4fv(projectionLoc, 1, GL_FALSE, glm::value_ptr(projection));
+    }
+
+    {//PASS COLOUR
+        unsigned int colorLoc = glGetUniformLocation(shaderP.program, "objectColor");
+        glUniform3fv(colorLoc, 1, glm::value_ptr(objectColor));
     }
 
 
