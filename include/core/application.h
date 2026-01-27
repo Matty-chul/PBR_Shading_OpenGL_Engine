@@ -25,9 +25,8 @@ public:
 
 	
 	static void mouse_callback(GLFWwindow* window, double xpos, double ypos);
-
-	
 	void processApplicationUpdates();
+
 private:
 	void processAppUserInput(GLFWwindow* window);
 	void startApplication(int ApplicationWidth, int ApplicationHeight);

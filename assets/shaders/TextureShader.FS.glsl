@@ -4,9 +4,9 @@ in vec2 textureCoords;
 
 out vec4 FragColor;
 
-uniform sampler2D textureImage;
+uniform sampler2D texture_diffuse;
 
 void main()
 {
-    FragColor = texture(textureImage, textureCoords);
+    FragColor = texture(texture_diffuse, textureCoords);
 }

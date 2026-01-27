@@ -1,6 +1,11 @@
 #include <core/mesh.h>
 
-
+Vertex::Vertex() {
+    position = glm::vec3(0);
+    normal = glm::vec3(0);
+    color = glm::vec3(0);
+    texCoords = glm::vec2(0);
+}
 
 Vertex::Vertex(glm::vec3 inputPosition, glm::vec3 inputNormal, glm::vec3 inputColor, glm::vec2 inputTexCoords) {
     position = inputPosition;
@@ -20,7 +25,7 @@ Mesh::Mesh() {
 
 }
 
-Mesh::Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices)
+Mesh::Mesh(std::vector<Vertex> &vertices, std::vector<unsigned int> &indices)
 {
     this->vertices = vertices;
     this->indices = indices;
@@ -31,10 +36,11 @@ Mesh::Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices)
 
 
 
-Mesh::Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, std::vector<Texture> textures)
+Mesh::Mesh(std::vector<Vertex> &vertices, std::vector<unsigned int> &indices, std::vector<Texture> &textures)
 {
     this->vertices = vertices;
     this->indices = indices;
+    this->textures = textures;
 
     glDrawOption = GL_TRIANGLES;
     setupMesh();
@@ -79,10 +85,10 @@ void Mesh::setupMesh()
 void Mesh::renderMesh(shaderProgram shaderP, sceneCamera renderCamera, glm::mat4 meshModelTransform) {
     shaderP.use();
 
-    if (meshTexture) {
+    if (textures.size()!=0) {
         glActiveTexture(GL_TEXTURE0);
-        glBindTexture(GL_TEXTURE_2D, meshTexture);
-        glUniform1i(glGetUniformLocation(shaderP.program, "textureImage"), 0);
+        glBindTexture(GL_TEXTURE_2D, textures[0].id);
+        glUniform1i(glGetUniformLocation(shaderP.program, "texture_diffuse"), 0);
     }
 
     {//MODEL TRANSFORM
