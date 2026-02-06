@@ -23,7 +23,7 @@ void Model::loadModel(std::string path) {
 
 void Model::processNode(aiNode* node, const aiScene* scene)
 {
-    std::cout << " processNode call\n";
+    std::cout << "processNode call\n";
     for (unsigned int i = 0; i < node->mNumMeshes; i++)
     {
         aiMesh* mesh = scene->mMeshes[node->mMeshes[i]];
@@ -120,7 +120,7 @@ std::vector<Texture> Model::loadMaterialTextures(aiMaterial* mat, aiTextureType 
 
 void Model::printMeshIndices() {
     for (unsigned int i = 0; i < meshes.size(); i++) {
-        Mesh meshToPrint = meshes[0];
+        Mesh meshToPrint = meshes[i];
         unsigned int indicerange = meshToPrint.indices.size();
         std::cout << "MESH " << i << " INDICES: \n";
         for (unsigned int j = 0; j < indicerange; j++) {
@@ -130,4 +130,15 @@ void Model::printMeshIndices() {
         }
         std::cout<<std::endl;
     }
+}
+
+void Model::CountTrianglesPerMesh() {
+    printf("Current no. of Meshes in Model %s: %u\n", "CHECK MAIN", meshes.size());
+
+    for (int i = 0; i < meshes.size(); i++) {
+        meshes[i].setGlDrawOption(GL_LINE_STRIP);
+        printf("No. of vertices  for MESH %d: %u\n", i, meshes[i].vertices.size());
+        printf("No. of triangles for MESH %d: %u\n", i, meshes[i].indices.size()/3);
+    }
+    printf("--------END OF MESH ANALYSIS--------\n\n");
 }

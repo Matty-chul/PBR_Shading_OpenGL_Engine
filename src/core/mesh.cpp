@@ -114,7 +114,7 @@ void Mesh::renderMesh(shaderProgram shaderP, sceneCamera renderCamera, glm::mat4
     }
 
     glBindVertexArray(VAO);
-    glDrawElements(glDrawOption, sizeof(indices), GL_UNSIGNED_INT, 0);
+    glDrawElements(glDrawOption, indices.size(), GL_UNSIGNED_INT, 0);
     glBindVertexArray(0);
 }
 
@@ -124,7 +124,7 @@ void Mesh::renderMesh(shaderProgram shaderP, sceneCamera renderCamera ,glm::mat4
     if (meshTexture) {
         glActiveTexture(GL_TEXTURE0);
         glBindTexture(GL_TEXTURE_2D, meshTexture);
-        glUniform1i(glGetUniformLocation(shaderP.program, "textureImage"), 0);
+        glUniform1i(glGetUniformLocation(shaderP.program, "texture_diffuse"), 0);
     }
 
     {//MODEL TRANSFORM
@@ -156,7 +156,7 @@ void Mesh::renderMesh(shaderProgram shaderP, sceneCamera renderCamera ,glm::mat4
 
 
     glBindVertexArray(VAO);
-    glDrawElements(glDrawOption, sizeof(indices), GL_UNSIGNED_INT, 0);
+    glDrawElements(glDrawOption, indices.size(), GL_UNSIGNED_INT, 0);
     glBindVertexArray(0);
 }
 

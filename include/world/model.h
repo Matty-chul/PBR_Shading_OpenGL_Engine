@@ -10,10 +10,11 @@ public:
 		loadModel(path);
 	}
 	void RenderModel(shaderProgram &shader,sceneCamera &sceneCamera, glm::mat4 modelTransform);
+	void CountTrianglesPerMesh();
 	void printMeshIndices();
 private:
 	std::vector <Mesh> meshes;
-	std::vector<Texture> textures_loaded;
+	std::vector <Texture> textures_loaded;
 	std::string directory;
 	
 	void loadModel(std::string path);
