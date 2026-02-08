@@ -1,13 +1,14 @@
-#include <world/model.h>
-#include <chrono>
+#include <core/model_loader.h>
 
-void Model::RenderModel(shaderProgram& shader, sceneCamera& sceneCamera, glm::mat4 ModelTransform) {
-	for (unsigned int i = 0; i < meshes.size(); i++)
-		meshes[i].renderMesh(shader, sceneCamera, ModelTransform, glm::vec3(1.0f/(2*(i+1)),0.0f,0.0f));
-
+const std::vector <Mesh> modelLoader::getMeshesToLoad() {
+    return meshesToLoad;
 }
 
-void Model::loadModel(std::string path) {
+const std::vector<Texture> modelLoader::getTexturesToLoad() {
+    return texturesToLoad;
+}
+
+void modelLoader::loadModel(std::string path) {
 	Assimp::Importer import;
 	const aiScene* scene = import.ReadFile(path, aiProcess_Triangulate | aiProcess_FlipUVs);
 
@@ -21,14 +22,12 @@ void Model::loadModel(std::string path) {
 	processNode(scene->mRootNode, scene);
 }
 
-void Model::processNode(aiNode* node, const aiScene* scene)
+void modelLoader::processNode(aiNode* node, const aiScene* scene)
 {
-    std::cout << "processNode call\n";
     for (unsigned int i = 0; i < node->mNumMeshes; i++)
     {
         aiMesh* mesh = scene->mMeshes[node->mMeshes[i]];
-        std::cout << "processMesh call\n";
-        meshes.push_back(processMesh(mesh, scene));
+        meshesToLoad.push_back(processMesh(mesh, scene));
     }
     std::cout << std::endl;
 
@@ -38,7 +37,7 @@ void Model::processNode(aiNode* node, const aiScene* scene)
     }
 }
 
-Mesh Model::processMesh(aiMesh* mesh, const aiScene* scene) {
+Mesh modelLoader::processMesh(aiMesh* mesh, const aiScene* scene) {
     std::vector<Vertex> vertices;
     std::vector<unsigned int> indices;
     std::vector<Texture> textures;
@@ -46,7 +45,7 @@ Mesh Model::processMesh(aiMesh* mesh, const aiScene* scene) {
     for (unsigned int i = 0; i < mesh->mNumVertices; i++) {
         Vertex vertex;
         glm::vec3 vector;
-        //std::cout << "Vertex (" << mesh->mVertices[i].x << " " << mesh->mVertices[i].y << " " << mesh->mVertices[i].z << ")\n";
+
         vector.x = mesh->mVertices[i].x;
         vector.y = mesh->mVertices[i].y;
         vector.z = mesh->mVertices[i].z;
@@ -57,7 +56,7 @@ Mesh Model::processMesh(aiMesh* mesh, const aiScene* scene) {
         vector.z = mesh->mNormals[i].z;
         vertex.normal = vector;
 
-        if (mesh->mTextureCoords[0]) 
+        if (mesh->mTextureCoords[0])
         {
             glm::vec2 vec;
             vec.x = mesh->mTextureCoords[0][i].x;
@@ -79,16 +78,15 @@ Mesh Model::processMesh(aiMesh* mesh, const aiScene* scene) {
     if (mesh->mMaterialIndex >= 0)
     {
         aiMaterial* material = scene->mMaterials[mesh->mMaterialIndex];
-        std::vector<Texture> diffuseMaps = loadMaterialTextures(material, aiTextureType_DIFFUSE, "texture_diffuse");
+        std::vector<Texture> diffuseMaps = processMaterialTextures(material, aiTextureType_DIFFUSE, "texture_diffuse");
         textures.insert(textures.end(), diffuseMaps.begin(), diffuseMaps.end());
         //std::vector<Texture> specularMaps = loadMaterialTextures(material, aiTextureType_SPECULAR, "texture_specular");
         //textures.insert(textures.end(), specularMaps.begin(), specularMaps.end());
     }
-    std::cout << "completed Mesh\n";
     return Mesh(vertices, indices, textures);
 }
 
-std::vector<Texture> Model::loadMaterialTextures(aiMaterial* mat, aiTextureType type, std::string typeName)
+std::vector<Texture> modelLoader::processMaterialTextures(aiMaterial* mat, aiTextureType type, std::string typeName)
 {
     std::vector<Texture> textures;
     for (unsigned int i = 0; i < mat->GetTextureCount(type); i++)
@@ -96,55 +94,24 @@ std::vector<Texture> Model::loadMaterialTextures(aiMaterial* mat, aiTextureType 
         aiString str;
         mat->GetTexture(type, i, &str);
         bool skip = false;
-        for (unsigned int j = 0; j < textures_loaded.size(); j++)
+        for (unsigned int j = 0; j < texturesToLoad.size(); j++)
         {
-            if (std::strcmp(textures_loaded[j].path.data(), str.C_Str()) == 0)
+            if (std::strcmp(texturesToLoad[j].path.data(), str.C_Str()) == 0)
             {
-                textures.push_back(textures_loaded[j]);
+                textures.push_back(texturesToLoad[j]);
                 skip = true;
                 break;
             }
         }
         if (!skip)
-        {   
+        {
             Texture texture;
             texture.id = texture::TextureFromFile(str.C_Str(), directory);
             texture.type = typeName;
             texture.path = str.C_Str();
             textures.push_back(texture);
-            textures_loaded.push_back(texture); 
+            texturesToLoad.push_back(texture);
         }
     }
     return textures;
-}
-
-void Model::printMeshIndices() {
-    for (unsigned int i = 0; i < meshes.size(); i++) {
-        Mesh meshToPrint = meshes[i];
-        unsigned int indicerange = meshToPrint.indices.size();
-        std::cout << "MESH " << i << " INDICES: \n";
-        for (unsigned int j = 0; j < indicerange; j++) {
-            if (j % 3 == 0) 
-                std::cout << "\n";
-            std::cout << meshToPrint.indices[j] << " ";
-        }
-        std::cout<<std::endl;
-    }
-}
-
-void Model::CountTrianglesPerMesh() {
-    printf("Current no. of Meshes in Model %s: %u\n", "CHECK MAIN", meshes.size());
-
-    for (int i = 0; i < meshes.size(); i++) {
-        meshes[i].setGlDrawOption(GL_LINE_STRIP);
-        printf("No. of vertices  for MESH %d: %u\n", i, meshes[i].vertices.size());
-        printf("No. of triangles for MESH %d: %u\n", i, meshes[i].indices.size()/3);
-    }
-    printf("--------END OF MESH ANALYSIS--------\n\n");
-}
-
-void Model::setGLDrawOption(GLenum inputDrawOption) {
-    for (unsigned int i = 0; i < meshes.size();i++) {
-        meshes[i].setGlDrawOption(inputDrawOption);
-    }
 }

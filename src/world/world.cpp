@@ -1,7 +1,7 @@
 #include <world/world.h>
 #include <core/gui.h>
 #include <world/primitives.h>
-#include <world/model.h>
+#include <world/scene_object.h>
 
 
 
@@ -12,12 +12,10 @@ void world::initializeWorld() {
     gui::startGui(App.appWindow);
 
 
-    //Model cube_import("assets/models/Higia/Hygieia_C.obj");
-    Model cube_import("assets/models/sphere/sphere.obj");
-    //cube_import.printMeshIndices();
-    //cube_import.CountTrianglesPerMesh();
+    sceneObject cube_import("assets/models/Higia/Hygieia_C.obj");
+    //sceneObject cube_import("assets/models/sphere/sphere.obj");
 
-    cube_import.setGLDrawOption(GL_LINE_STRIP);
+    //cube_import.setGLDrawOption(GL_LINE_STRIP);
 
 
     glEnable(GL_DEPTH_TEST);
@@ -95,7 +93,7 @@ void world::initializeWorld() {
             //model[0][0] = 0.25f;
             //model[1][1] = 0.25f;
             //model[2][2] = 0.25f;
-            cube_import.RenderModel(MainProgram, App.appCamera, model);
+            cube_import.RenderSceneObject(TextureProgram, App.appCamera, model);
 
         }
 
