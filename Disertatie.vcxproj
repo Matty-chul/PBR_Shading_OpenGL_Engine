@@ -153,8 +153,12 @@
     <ClCompile Include="src\core\shaders.cpp" />
     <ClCompile Include="src\core\texture.cpp" />
     <ClCompile Include="src\core\time.cpp" />
+    <ClCompile Include="src\gui\gui.cpp" />
+    <ClCompile Include="src\input\inputManager.cpp" />
+    <ClCompile Include="src\loader\model_loader.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\sandbox\sandbox.cpp" />
+    <ClCompile Include="src\time\time.cpp" />
     <ClCompile Include="src\world\scene_object.cpp" />
     <ClCompile Include="src\world\primitives.cpp" />
     <ClCompile Include="src\world\world.cpp" />
@@ -178,7 +182,11 @@
     <ClInclude Include="include\core\shaders.h" />
     <ClInclude Include="include\core\texture.h" />
     <ClInclude Include="include\core\time.h" />
+    <ClInclude Include="include\gui\gui.h" />
+    <ClInclude Include="include\input\inputManager.h" />
+    <ClInclude Include="include\loader\model_loader.h" />
     <ClInclude Include="include\sandbox\sandbox.h" />
+    <ClInclude Include="include\time\time.h" />
     <ClInclude Include="include\world\scene_object.h" />
     <ClInclude Include="include\world\primitives.h" />
     <ClInclude Include="include\world\world.h" />
