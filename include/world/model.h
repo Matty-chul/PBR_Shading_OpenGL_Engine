@@ -12,6 +12,7 @@ public:
 	void RenderModel(shaderProgram &shader,sceneCamera &sceneCamera, glm::mat4 modelTransform);
 	void CountTrianglesPerMesh();
 	void printMeshIndices();
+	void setGLDrawOption(GLenum inputDrawOption);
 private:
 	std::vector <Mesh> meshes;
 	std::vector <Texture> textures_loaded;

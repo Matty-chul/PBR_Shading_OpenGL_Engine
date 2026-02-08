@@ -1,4 +1,5 @@
 #include <world/world.h>
+#include <core/gui.h>
 #include <world/primitives.h>
 #include <world/model.h>
 
@@ -8,14 +9,15 @@ void world::initializeWorld() {
     //Application App;
     
     Application App(1600, 900);
+    gui::startGui(App.appWindow);
 
-    //Model Higia("assets/models/Higia/Hygieia_C.obj");
-    Model cube_import("assets/models/Higia/Hygieia_C.obj");
-    //Model cube_import("assets/models/monkey/monkey.obj");
-      //Model cube_import("assets/models/cube/cube_imported.obj");
-      //Model cube_import("assets/models/sphere/sphere.obj");
+
+    //Model cube_import("assets/models/Higia/Hygieia_C.obj");
+    Model cube_import("assets/models/sphere/sphere.obj");
     //cube_import.printMeshIndices();
     //cube_import.CountTrianglesPerMesh();
+
+    cube_import.setGLDrawOption(GL_LINE_STRIP);
 
 
     glEnable(GL_DEPTH_TEST);
@@ -49,7 +51,7 @@ void world::initializeWorld() {
     for (int i = 0; i < nPlanes; i++) {
         Mesh testplane;
 
-        for (unsigned int j = 0; j < 5 * (i+1); j++) {
+        for (unsigned int j = 0; j < (5 * (i+1)); j++) {
 
             testplane.vertices.insert(
                 testplane.vertices.end(),
@@ -73,6 +75,8 @@ void world::initializeWorld() {
 
     while (!glfwWindowShouldClose(App.appWindow))
     {
+        engineTime::computeDeltaTime();
+        gui::newGuiFrame();
         App.processApplicationUpdates();
         glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
@@ -88,10 +92,10 @@ void world::initializeWorld() {
 
             glm::mat4 model = glm::mat4(1);
             pyramid1.translate(glm::vec3(-3.0f, 0.0f, 0.0f));
-            model[0][0] = 0.25f;
-            model[1][1] = 0.25f;
-            model[2][2] = 0.25f;
-            cube_import.RenderModel(TextureProgram, App.appCamera, model);
+            //model[0][0] = 0.25f;
+            //model[1][1] = 0.25f;
+            //model[2][2] = 0.25f;
+            cube_import.RenderModel(MainProgram, App.appCamera, model);
 
         }
 
@@ -101,9 +105,11 @@ void world::initializeWorld() {
                 glm::mat4 model = glm::mat4(1);
                 glm::translate(model, glm::vec3(1.5f * i, 0.0f, 0.0f ));
                 glm::scale(model, glm::vec3(0.5f * (i+1)));
-                testplanes[i].renderMesh(MainProgram, App.appCamera, model, glm::vec3(0.0f, 0.0f, 0.0f + 0.2f * (i+1)));
+                testplanes[i].renderMesh(MainProgram, App.appCamera, model, glm::vec3(0.0f, 0.0f, 0.0f + 0.1f * (i+1)));
             }
         }
+
+        gui::renderGuiFrame();
 
 
 
@@ -111,5 +117,6 @@ void world::initializeWorld() {
         glfwPollEvents();
     }
 
+    gui::terminateGui();
     glfwTerminate();
 }

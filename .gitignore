@@ -11,3 +11,6 @@ assets/textures/
 
 #External Code & Libraries
 external/
+
+#Dear ImGUI configuration file
+imgui.ini

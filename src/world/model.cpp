@@ -142,3 +142,9 @@ void Model::CountTrianglesPerMesh() {
     }
     printf("--------END OF MESH ANALYSIS--------\n\n");
 }
+
+void Model::setGLDrawOption(GLenum inputDrawOption) {
+    for (unsigned int i = 0; i < meshes.size();i++) {
+        meshes[i].setGlDrawOption(inputDrawOption);
+    }
+}
