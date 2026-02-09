@@ -1,6 +1,9 @@
 #pragma once
 #include <core/mesh.h>
 
+enum primitiveType {
+	CUBE, PLANE, PYRAMID
+};
 
 namespace primitives {
 

@@ -1,11 +1,15 @@
 #include <loader/model_loader.h>
 
-const std::vector <Mesh> modelLoader::getMeshesToLoad() {
+std::vector <Mesh> modelLoader::getMeshesToLoad() const{
     return meshesToLoad;
 }
 
-const std::vector<Texture> modelLoader::getTexturesToLoad() {
+std::vector<Texture> modelLoader::getTexturesToLoad() const{
     return texturesToLoad;
+}
+
+std::string modelLoader::getDirectory() const {
+    return directory;
 }
 
 void modelLoader::loadModel(std::string path) {

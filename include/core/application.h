@@ -1,7 +1,7 @@
 #pragma once
 
 #include <core/camera.h>
-#include <core/inputManager.h>
+#include <input/inputManager.h>
 #include <iostream>
 
 class Application {

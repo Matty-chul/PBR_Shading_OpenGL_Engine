@@ -12,8 +12,9 @@ public:
 	Mesh processMesh(aiMesh* mesh, const aiScene* scene);
 	std::vector<Texture> processMaterialTextures(aiMaterial* mat, aiTextureType type, std::string typeName);
 
-	const std::vector <Mesh> getMeshesToLoad();
-	const std::vector <Texture> getTexturesToLoad();
+	std::vector <Mesh> getMeshesToLoad() const;
+	std::vector <Texture> getTexturesToLoad() const;
+	std::string getDirectory() const;
 
 private:
 	std::vector <Mesh> meshesToLoad;

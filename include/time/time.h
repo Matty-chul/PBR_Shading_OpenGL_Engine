@@ -11,7 +11,7 @@ namespace engineTime {
 	extern float lastFrame;
 	extern float timeAccumulator;
 
-	void computeDeltaTime();
+	float computeDeltaTime();
 	float getEngineElapsedTime();
 	
 }

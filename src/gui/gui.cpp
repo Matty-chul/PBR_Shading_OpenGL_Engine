@@ -1,5 +1,9 @@
 #include "gui/gui.h"
 
+gui::gui() {
+	visibleInspector = false;
+	inspectedObject = nullptr;
+}
 
 void gui::startGui(GLFWwindow* window) {
 	IMGUI_CHECKVERSION();
@@ -14,13 +18,14 @@ void gui::startGui(GLFWwindow* window) {
 	ImGui_ImplOpenGL3_Init();
 }
 
-void gui::newGuiFrame() {
+void gui::newGuiFrame(std::vector<sceneObject>&ObjectData) {
 	ImGui_ImplOpenGL3_NewFrame();
 	ImGui_ImplGlfw_NewFrame();
 	ImGui::NewFrame();
 	//ImGui::ShowDemoWindow();
 	gui::showInfoWindow();
-	gui::showHierarchyWindow();
+	gui::showHierarchyWindow(ObjectData);
+	if (visibleInspector) showInspectorWindow(inspectedObject);
 }
 
 void gui::renderGuiFrame() {
@@ -55,7 +60,8 @@ void gui::showInfoWindow() {
 	ImGui::End();
 }
 
-void gui::showHierarchyWindow() {
+void gui::showHierarchyWindow(std::vector<sceneObject>& ObjectData) {
+	int HierarchySize = ObjectData.size();
 	bool collapsed = false;
 	ImGuiWindowFlags flags =
 		ImGuiWindowFlags_NoDecoration |
@@ -71,17 +77,80 @@ void gui::showHierarchyWindow() {
 
 	ImGui::Begin ("HierarchyWindow", nullptr, flags);
 
-	//ImGui::SameLine(ImGui::GetWindowWidth() - 10); // push to right edge
-	if (ImGui::ArrowButton("##collapseArrow", collapsed ? ImGuiDir_Left : ImGuiDir_Right))
-	{
-		collapsed = !collapsed; // toggle collapsed state
+	if (ImGui::CollapsingHeader("Scene Hierarchy")) {
+		for (unsigned int i = 0; i < HierarchySize; i++) {
+			if (ImGui::Button(ObjectData[i].getObjectName().c_str(), ImVec2(-FLT_MIN, 0))) {
+				visibleInspector = true;
+				inspectedObject = &ObjectData[i];
+				showInspectorWindow(inspectedObject);
+			};
+		}
 	}
 
-	// Optionally, skip drawing content if collapsed
-	if (!collapsed)
-	{
-		ImGui::Text("Hierarchy Window!");
-	}
+	
+	
+
 	
 	ImGui::End();
+}
+
+void gui::showInspectorWindow(sceneObject* object) {
+	bool show_window = true;
+	
+	float* inspectorPosition;
+	float* inspectorRotation;
+	float* inspectorScale;
+	float* inspectorColor;
+	{
+		glm::vec3 position = object->getObjectPosition();
+		inspectorPosition  = new float[3] {position.x, position.y, position.z};
+
+		glm::vec3 rotation = object->getObjectRotation();
+		inspectorRotation  = new float[3] {rotation.x, rotation.y, rotation.z};
+
+		glm::vec3 scale    = object->getObjectScale();
+		inspectorScale     = new float[3] {scale.x, scale.y, scale.z};
+
+		glm::vec3 color    = object->getObjectColor();
+		inspectorColor     = new float[3] {color.x, color.y, color.z};
+	}
+	ImGuiWindowFlags flags =
+		ImGuiWindowFlags_NoDecoration |
+		ImGuiWindowFlags_AlwaysAutoResize |
+		ImGuiWindowFlags_NoSavedSettings |
+		ImGuiWindowFlags_NoFocusOnAppearing |
+		ImGuiWindowFlags_NoNav;
+
+	const ImGuiViewport* main_viewport = ImGui::GetMainViewport();
+
+	ImGui::SetNextWindowPos(ImVec2(main_viewport->Size.x / 2, main_viewport->WorkSize.y / 2), ImGuiCond_FirstUseEver);
+	ImGui::SetNextWindowSize(ImVec2(300, 400), ImGuiCond_Always);
+
+	std::string windowName = "Inspector for " + object->getObjectName();
+	ImGui::Begin("Inspector", nullptr, flags);
+	ImGui::SeparatorText(windowName.c_str());
+
+	ImGui::NewLine();
+	ImGui::Text("Position");
+	ImGui::InputFloat3("units", inspectorPosition);
+
+	ImGui::NewLine();
+	ImGui::Text("Rotation");
+	ImGui::InputFloat3("degrees", inspectorRotation);
+
+	ImGui::NewLine();
+	ImGui::Text("Scale");
+	ImGui::InputFloat3("size", inspectorScale);
+
+	ImGui::NewLine();
+	ImGui::Text("Color");
+	ImGui::InputFloat3(" ", inspectorColor);
+
+
+	ImGui::End();
+
+	object->setObjectPosition(glm::vec3(inspectorPosition[0],inspectorPosition[1],inspectorPosition[2]));
+	object->setObjectRotation(glm::vec3(inspectorRotation[0], inspectorRotation[1], inspectorRotation[2]));
+	object->setObjectScale(glm::vec3(inspectorScale[0], inspectorScale[1], inspectorScale[2]));
+	object->setObjectColor(glm::vec3(inspectorColor[0], inspectorColor[1], inspectorColor[2]));
 }

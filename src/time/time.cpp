@@ -10,7 +10,7 @@ namespace engineTime {
 }
 
 
-void engineTime::computeDeltaTime() {
+float engineTime::computeDeltaTime() {
 
 	float currentFrame = glfwGetTime();
 
@@ -25,6 +25,7 @@ void engineTime::computeDeltaTime() {
 		fps = frameCount;
 		frameCount = 0;
 	}
+	return deltaTime;
 }
 
 float engineTime::getEngineElapsedTime() {
