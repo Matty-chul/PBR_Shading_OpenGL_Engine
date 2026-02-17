@@ -41,12 +41,13 @@ public:
 
     void renderMesh(shaderProgram shaderP, sceneCamera renderCamera, glm::mat4 meshModelTransform);
     void renderMesh(shaderProgram shaderP, sceneCamera renderCamera, glm::mat4 meshModelTransform, glm::vec3 objectColor);
+    void renderMeshWithSingleLight(shaderProgram shaderP, sceneCamera renderCamera, glm::mat4 meshModelTransform, glm::vec3 objectColor, glm::vec3& lightPosition);
     void setGlDrawOption(GLenum inputdrawOption);
     void setupMesh();
     //void Draw(shaderProgram& shader);
 private:
     //  render data
-    unsigned int VAO, VBO, EBO;
+    unsigned int VAO, VBO, EBO, lightVAO;
 
     
 

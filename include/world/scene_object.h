@@ -31,6 +31,7 @@ public:
 	void loadFromDisk(std::string path);
 	void loadFromPrimitive(const int& PrimitiveType);
 	void Render(shaderProgram& shader, sceneCamera& sceneCamera);
+	void RenderWithSingleLight(shaderProgram& shader, sceneCamera& sceneCamera, glm::vec3& lighPosition);
 
 	//GETTERS
 	std::vector <Mesh>& getMeshes();

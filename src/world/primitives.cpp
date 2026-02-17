@@ -43,24 +43,49 @@ namespace primitives {
 	void cube::constructPrimitiveMesh() {
 
 		std::vector <Vertex> cubeVertices = {
-		   Vertex(glm::vec3(-0.5f, -0.5f, -0.5f), glm::vec3(0), glm::vec3(0.5f, 0.0f, 0.8f), glm::vec2(0.0f, 0.0f)),
-		   Vertex(glm::vec3(0.5f, -0.5f, -0.5f), glm::vec3(0), glm::vec3(0.5f, 0.0f, 0.8f), glm::vec2(1.0f, 0.0f)),
-		   Vertex(glm::vec3(0.5f,  0.5f, -0.5f), glm::vec3(0), glm::vec3(0.5f, 0.0f, 0.8f), glm::vec2(1.0f, 1.0f)),
-		   Vertex(glm::vec3(-0.5f,  0.5f, -0.5f), glm::vec3(0), glm::vec3(0.5f, 0.0f, 0.8f), glm::vec2(0.0f, 1.0f)),
+			Vertex(glm::vec3(-0.5f, -0.5f,  0.5f), glm::vec3(0,0,1), glm::vec3(0.5f,0.0f,0.8f), glm::vec2(0.0f, 0.0f)),
+			Vertex(glm::vec3(0.5f, -0.5f,  0.5f), glm::vec3(0,0,1), glm::vec3(0.5f,0.0f,0.8f), glm::vec2(1.0f, 0.0f)),
+			Vertex(glm::vec3(0.5f,  0.5f,  0.5f), glm::vec3(0,0,1), glm::vec3(0.5f,0.0f,0.8f), glm::vec2(1.0f, 1.0f)),
+			Vertex(glm::vec3(-0.5f,  0.5f,  0.5f), glm::vec3(0,0,1), glm::vec3(0.5f,0.0f,0.8f), glm::vec2(0.0f, 1.0f)),
 
-		   Vertex(glm::vec3(-0.5f, -0.5f,  0.5f), glm::vec3(0), glm::vec3(0.5f, 0.0f, 0.8f), glm::vec2(0.0f, 0.0f)),
-		   Vertex(glm::vec3(0.5f, -0.5f,  0.5f), glm::vec3(0), glm::vec3(0.5f, 0.0f, 0.8f), glm::vec2(1.0f, 0.0f)),
-		   Vertex(glm::vec3(0.5f,  0.5f,  0.5f), glm::vec3(0), glm::vec3(0.5f, 0.0f, 0.8f), glm::vec2(1.0f, 1.0f)),
-		   Vertex(glm::vec3(-0.5f,  0.5f,  0.5f), glm::vec3(0), glm::vec3(0.5f, 0.0f, 0.8f), glm::vec2(0.0f, 1.0f)),
+			// Back face (z = -0.5)
+			Vertex(glm::vec3(-0.5f, -0.5f, -0.5f), glm::vec3(0,0,-1), glm::vec3(0.5f,0.0f,0.8f), glm::vec2(0.0f, 0.0f)),
+			Vertex(glm::vec3(0.5f, -0.5f, -0.5f), glm::vec3(0,0,-1), glm::vec3(0.5f,0.0f,0.8f), glm::vec2(1.0f, 0.0f)),
+			Vertex(glm::vec3(0.5f,  0.5f, -0.5f), glm::vec3(0,0,-1), glm::vec3(0.5f,0.0f,0.8f), glm::vec2(1.0f, 1.0f)),
+			Vertex(glm::vec3(-0.5f,  0.5f, -0.5f), glm::vec3(0,0,-1), glm::vec3(0.5f,0.0f,0.8f), glm::vec2(0.0f, 1.0f)),
+
+			// Left face (x = -0.5)
+			Vertex(glm::vec3(-0.5f, -0.5f, -0.5f), glm::vec3(-1,0,0), glm::vec3(0.5f,0.0f,0.8f), glm::vec2(0.0f, 0.0f)),
+			Vertex(glm::vec3(-0.5f, -0.5f,  0.5f), glm::vec3(-1,0,0), glm::vec3(0.5f,0.0f,0.8f), glm::vec2(1.0f, 0.0f)),
+			Vertex(glm::vec3(-0.5f,  0.5f,  0.5f), glm::vec3(-1,0,0), glm::vec3(0.5f,0.0f,0.8f), glm::vec2(1.0f, 1.0f)),
+			Vertex(glm::vec3(-0.5f,  0.5f, -0.5f), glm::vec3(-1,0,0), glm::vec3(0.5f,0.0f,0.8f), glm::vec2(0.0f, 1.0f)),
+
+			// Right face (x = 0.5)
+			Vertex(glm::vec3(0.5f, -0.5f, -0.5f), glm::vec3(1,0,0), glm::vec3(0.5f,0.0f,0.8f), glm::vec2(0.0f, 0.0f)),
+			Vertex(glm::vec3(0.5f, -0.5f,  0.5f), glm::vec3(1,0,0), glm::vec3(0.5f,0.0f,0.8f), glm::vec2(1.0f, 0.0f)),
+			Vertex(glm::vec3(0.5f,  0.5f,  0.5f), glm::vec3(1,0,0), glm::vec3(0.5f,0.0f,0.8f), glm::vec2(1.0f, 1.0f)),
+			Vertex(glm::vec3(0.5f,  0.5f, -0.5f), glm::vec3(1,0,0), glm::vec3(0.5f,0.0f,0.8f), glm::vec2(0.0f, 1.0f)),
+
+			// Top face (y = 0.5)
+			Vertex(glm::vec3(-0.5f,  0.5f, -0.5f), glm::vec3(0,1,0), glm::vec3(0.5f,0.0f,0.8f), glm::vec2(0.0f, 0.0f)),
+			Vertex(glm::vec3(-0.5f,  0.5f,  0.5f), glm::vec3(0,1,0), glm::vec3(0.5f,0.0f,0.8f), glm::vec2(1.0f, 0.0f)),
+			Vertex(glm::vec3(0.5f,  0.5f,  0.5f), glm::vec3(0,1,0), glm::vec3(0.5f,0.0f,0.8f), glm::vec2(1.0f, 1.0f)),
+			Vertex(glm::vec3(0.5f,  0.5f, -0.5f), glm::vec3(0,1,0), glm::vec3(0.5f,0.0f,0.8f), glm::vec2(0.0f, 1.0f)),
+
+			// Bottom face (y = -0.5)
+			Vertex(glm::vec3(-0.5f, -0.5f, -0.5f), glm::vec3(0,-1,0), glm::vec3(0.5f,0.0f,0.8f), glm::vec2(0.0f, 0.0f)),
+			Vertex(glm::vec3(-0.5f, -0.5f,  0.5f), glm::vec3(0,-1,0), glm::vec3(0.5f,0.0f,0.8f), glm::vec2(1.0f, 0.0f)),
+			Vertex(glm::vec3(0.5f, -0.5f,  0.5f), glm::vec3(0,-1,0), glm::vec3(0.5f,0.0f,0.8f), glm::vec2(1.0f, 1.0f)),
+			Vertex(glm::vec3(0.5f, -0.5f, -0.5f), glm::vec3(0,-1,0), glm::vec3(0.5f,0.0f,0.8f), glm::vec2(0.0f, 1.0f)),
 		};
 
 		std::vector <unsigned int> cubeIndices = {
-			0, 1, 2,  2, 3, 0,
-			4, 5, 6,  6, 7, 4,
-			4, 5, 1,  1, 0, 4,
-			7, 6, 2,  2, 3, 7,
-			5, 6, 2,  2, 1, 5,
-			4, 7, 3,  3, 0, 4
+			0,1,2,  2,3,0,       // front
+			4,5,6,  6,7,4,       // back
+			8,9,10, 10,11,8,     // left
+			12,13,14, 14,15,12,  // right
+			16,17,18, 18,19,16,  // top
+			20,21,22, 22,23,20   // bottom
 		};
 
 		mesh.vertices = cubeVertices;

@@ -51,9 +51,9 @@ void sceneObject::loadFromPrimitive(const int& PrimitiveType) {
 
 void sceneObject::applyTransforms() {
     modelTransform = glm::translate(modelTransform, objectPosition);
-    if (objectRotation.x != 0.0f) modelTransform = glm::rotate(modelTransform, objectRotation.x, glm::vec3(1.0f, 0.0f, 0.0f));
-    if (objectRotation.y != 0.0f) modelTransform = glm::rotate(modelTransform, objectRotation.y, glm::vec3(0.0f, 1.0f, 0.0f));
-    if (objectRotation.z != 0.0f) modelTransform = glm::rotate(modelTransform, objectRotation.z, glm::vec3(0.0f, 0.0f, 1.0f));
+    if (objectRotation.x > 0.001f) modelTransform = glm::rotate(modelTransform, objectRotation.x, glm::vec3(1.0f, 0.0f, 0.0f));
+    if (objectRotation.y > 0.001f) modelTransform = glm::rotate(modelTransform, objectRotation.y, glm::vec3(0.0f, 1.0f, 0.0f));
+    if (objectRotation.z > 0.001f) modelTransform = glm::rotate(modelTransform, objectRotation.z, glm::vec3(0.0f, 0.0f, 1.0f));
     if (objectScale!=glm::vec3(1.0f)) modelTransform = glm::scale(modelTransform, objectScale);
 }
 
@@ -68,6 +68,13 @@ void sceneObject::Render(shaderProgram& shader, sceneCamera& sceneCamera) {
 		meshes[i].renderMesh(shader, sceneCamera, modelTransform, objectColor);
     resetTransforms();
 
+}
+
+void sceneObject::RenderWithSingleLight(shaderProgram& shader, sceneCamera& sceneCamera, glm::vec3& lightPosition) {
+    applyTransforms();
+    for (unsigned int i = 0; i < meshes.size(); i++)
+        meshes[i].renderMeshWithSingleLight(shader, sceneCamera, modelTransform, objectColor, lightPosition);
+    resetTransforms();
 }
 
 std::vector <Mesh>& sceneObject::getMeshes() {
